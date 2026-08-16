@@ -1,0 +1,214 @@
+/**
+ * SonaraScrollStage.css
+ *
+ * Sticky Canvas Persistence Architecture for SONARA X1 narrative.
+ *
+ * Stacking Hierarchy:
+ *   Background (var(--color-obsidian))
+ *   -> Section Content (z-index: 5, pointer-events: auto)
+ *   -> Sticky 3D Presentation Stage (z-index: 10, pointer-events: none)
+ *   -> Navigation (z-index: 100)
+ *
+ * Desktop & Tablet (>= 768px):
+ *   Two-column grid:
+ *     Left: Scrolling narrative sections (Hero, InsideSound, SpatialAudio, NoiseCancellation)
+ *           Each section has min-height: 100vh to give full, luxurious scroll tracks.
+ *     Right: Sticky 3D product stage (top: 0, height: 100vh, centered, zero clipping).
+ *
+ * Mobile (< 768px):
+ *   Top sticky canvas header (height: 260px, top: 60px) with content scrolling below.
+ */
+
+.sonara-scroll-narrative {
+  position: relative;
+  width: 100%;
+  background: var(--color-obsidian);
+  overflow-x: clip;
+  z-index: 1;
+}
+
+/* ============================================================
+   Desktop & Tablet Layout (>= 768px)
+   ============================================================ */
+
+@media (min-width: 768px) {
+  .sonara-scroll-narrative {
+    display: grid;
+    grid-template-columns: 46% 54%;
+    align-items: stretch;
+    position: relative;
+  }
+
+  /* Left Column: Narrative Content */
+  .scroll-stage-content-col {
+    width: 100%;
+    min-width: 0;
+    position: relative;
+    z-index: 5;
+  }
+
+  /* Right Column: Sticky 3D Product Presentation */
+  .scroll-stage-canvas-col {
+    display: block;
+    position: relative;
+    height: 100%;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  .scroll-stage-sticky {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: 100%;
+    pointer-events: none;
+  }
+
+  .scroll-stage-sticky .hero-scene-container {
+    pointer-events: auto;
+  }
+
+  /* Section Tracks inside the Content Column (Full 100vh breathing room per state) */
+  .scroll-stage-content-col .hero-section,
+  .scroll-stage-content-col .section-inside-sound,
+  .scroll-stage-content-col .section-spatial-audio,
+  .scroll-stage-content-col .section-anc {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: transparent !important;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    box-sizing: border-box;
+  }
+
+  .scroll-stage-content-col .hero-section {
+    padding-top: calc(var(--navbar-height, 70px) + 20px);
+  }
+
+  .scroll-stage-content-col .section-anc {
+    padding-bottom: 100px;
+  }
+
+  /* Inner container constraints for sections inside content column */
+  .scroll-stage-content-col .hero-container,
+  .scroll-stage-content-col .inside-sound-container,
+  .scroll-stage-content-col .spatial-audio-container,
+  .scroll-stage-content-col .anc-container {
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: 20px;
+    padding-left: clamp(16px, 3vw, 44px);
+    padding-right: 16px;
+    grid-template-columns: 1fr !important;
+  }
+
+  /* Hide redundant placeholders in desktop content column */
+  .scroll-stage-content-col .inside-sound-visual {
+    display: none;
+  }
+
+  .scroll-stage-content-col .spatial-visual-field {
+    display: none;
+  }
+
+  .scroll-stage-content-col .anc-split-view {
+    display: none;
+  }
+}
+
+@media (min-width: 1200px) {
+  .sonara-scroll-narrative {
+    grid-template-columns: 48% 52%;
+  }
+
+  .scroll-stage-sticky .hero-scene-container {
+    height: 88vh;
+    max-height: 880px;
+  }
+
+  .scroll-stage-content-col .hero-container,
+  .scroll-stage-content-col .inside-sound-container,
+  .scroll-stage-content-col .spatial-audio-container,
+  .scroll-stage-content-col .anc-container {
+    max-width: 560px;
+    margin-right: 32px;
+  }
+}
+
+/* ============================================================
+   Mobile Layout (< 768px, e.g. 375px)
+   ============================================================ */
+
+@media (max-width: 767px) {
+  .sonara-scroll-narrative {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .scroll-stage-canvas-col {
+    order: -1;
+    position: sticky;
+    top: var(--navbar-height, 60px);
+    z-index: 20;
+    height: 260px;
+    width: 100%;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      rgba(8, 8, 8, 0.98) 0%,
+      rgba(8, 8, 8, 0.90) 75%,
+      rgba(8, 8, 8, 0) 100%
+    );
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  .scroll-stage-sticky {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    height: 100%;
+    width: 100%;
+  }
+
+  .scroll-stage-sticky .hero-scene-container {
+    height: 250px;
+    max-height: 250px;
+    width: 100%;
+    margin: 0 auto;
+    pointer-events: auto;
+  }
+
+  .scroll-stage-content-col {
+    position: relative;
+    z-index: 5;
+    padding-top: 10px;
+  }
+
+  .scroll-stage-content-col .hero-section,
+  .scroll-stage-content-col .section-inside-sound,
+  .scroll-stage-content-col .section-spatial-audio,
+  .scroll-stage-content-col .section-anc {
+    min-height: auto;
+    padding-top: 40px;
+    padding-bottom: 60px;
+    background: transparent !important;
+  }
+
+  .scroll-stage-content-col .hero-section {
+    padding-top: 20px;
+  }
+
+  .scroll-stage-content-col .inside-sound-visual,
+  .scroll-stage-content-col .spatial-visual-field,
+  .scroll-stage-content-col .anc-split-view {
+    display: none;
+  }
+}

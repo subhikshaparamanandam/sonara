@@ -1,0 +1,152 @@
+/* ============================================================
+   RealLife.css — Editorial Specification List
+   Section 05: BUILT FOR REAL LIFE
+   ============================================================ */
+
+.section-reallife {
+  padding: var(--section-spacing) 0;
+  background-color: var(--color-obsidian);
+  position: relative;
+}
+
+.reallife-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Header ---- */
+.reallife-header {
+  max-width: 640px;
+  margin-bottom: 72px;
+}
+
+/* ---- Editorial Specification List ---- */
+.reallife-spec-list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 860px;
+}
+
+.reallife-spec-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 0 32px;
+  padding: 36px 0;
+}
+
+/* Thin horizontal separator at top of each item */
+.reallife-spec-sep {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Bottom separator on last item */
+.reallife-spec-item:last-child::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ---- Index Number ---- */
+.reallife-spec-index {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-electric-blue);
+  padding-top: 4px;
+  line-height: 1;
+}
+
+/* ---- Item Body ---- */
+.reallife-spec-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reallife-spec-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 2px;
+}
+
+.reallife-spec-tag {
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--color-titanium);
+  text-transform: uppercase;
+}
+
+.reallife-spec-value {
+  font-family: var(--font-heading);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--color-electric-blue);
+  text-align: right;
+}
+
+.reallife-spec-title {
+  font-family: var(--font-heading);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-off-white);
+  line-height: 1.15;
+}
+
+.reallife-spec-desc {
+  font-size: clamp(0.85rem, 1.2vw, 0.95rem);
+  line-height: 1.6;
+  color: var(--color-titanium);
+  max-width: 520px;
+}
+
+/* ---- Hover state — subtle left accent ---- */
+.reallife-spec-item:hover .reallife-spec-sep {
+  background: rgba(90, 169, 255, 0.25);
+}
+
+.reallife-spec-item:hover .reallife-spec-title {
+  color: var(--color-off-white);
+}
+
+/* ---- Responsive ---- */
+@media (min-width: 1024px) {
+  .reallife-spec-list {
+    max-width: 1000px;
+  }
+
+  .reallife-spec-item {
+    grid-template-columns: 72px 1fr;
+    gap: 0 48px;
+    padding: 44px 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .reallife-spec-item {
+    grid-template-columns: 44px 1fr;
+    gap: 0 20px;
+    padding: 28px 0;
+  }
+
+  .reallife-spec-desc {
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,189 @@
+/* ============================================================
+   Technology.css — Technical Index
+   Section 07: MORE THAN MUSIC
+   ============================================================ */
+
+.section-technology {
+  padding: var(--section-spacing) 0;
+  background-color: var(--color-obsidian);
+  position: relative;
+}
+
+.technology-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Header ---- */
+.technology-header {
+  max-width: 560px;
+  margin-bottom: 56px;
+}
+
+/* ============================================================
+   Technical Index
+   ============================================================ */
+
+.tech-index {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 920px;
+  position: relative;
+}
+
+.tech-index-bottom-sep {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+/* ---- Row (button for interaction) ---- */
+.tech-index-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  transition: background 0.2s ease;
+}
+
+.tech-index-row:hover .tech-row-title {
+  color: var(--color-off-white);
+}
+
+/* ---- Separator ---- */
+.tech-row-sep {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.07);
+  width: 100%;
+}
+
+/* ---- Inner Row Content ---- */
+.tech-row-inner {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: start;
+  gap: 0 28px;
+  padding: 24px 0;
+  transition: padding 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tech-index-row--active .tech-row-inner {
+  padding: 28px 0 24px;
+}
+
+/* ---- Index Number ---- */
+.tech-row-num {
+  font-family: var(--font-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--color-titanium);
+  padding-top: 3px;
+  transition: color 0.2s ease;
+}
+
+.tech-index-row--active .tech-row-num {
+  color: var(--color-electric-blue);
+}
+
+/* ---- Title & Subtitle ---- */
+.tech-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tech-row-title {
+  font-family: var(--font-heading);
+  font-size: clamp(0.9rem, 1.4vw, 1.1rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(245, 245, 247, 0.75);
+  transition: color 0.2s ease;
+  text-transform: uppercase;
+}
+
+.tech-index-row--active .tech-row-title {
+  color: var(--color-off-white);
+}
+
+.tech-row-subtitle {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-titanium);
+}
+
+.tech-index-row--active .tech-row-subtitle {
+  color: var(--color-electric-blue);
+}
+
+/* ---- Expandable Detail ---- */
+.tech-row-detail {
+  display: none;
+  overflow: hidden;
+}
+
+.tech-index-row--active .tech-row-detail {
+  display: block;
+}
+
+.tech-row-desc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: var(--color-titanium);
+  max-width: 340px;
+  padding-top: 2px;
+  text-align: right;
+}
+
+/* ---- Active left border accent ---- */
+.tech-index-row--active .tech-row-sep {
+  background: rgba(90, 169, 255, 0.4);
+}
+
+/* ---- Responsive ---- */
+@media (min-width: 1024px) {
+  .tech-index {
+    max-width: 1040px;
+  }
+
+  .tech-row-inner {
+    grid-template-columns: 56px 1fr 360px;
+    gap: 0 36px;
+    padding: 28px 0;
+  }
+
+  .tech-row-desc {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 767px) {
+  .tech-row-inner {
+    grid-template-columns: 36px 1fr;
+    gap: 0 16px;
+    padding: 20px 0;
+  }
+
+  .tech-row-detail {
+    grid-column: 1 / -1;
+    padding-left: 52px;
+  }
+
+  .tech-index-row--active .tech-row-detail {
+    display: block;
+  }
+
+  .tech-row-desc {
+    max-width: 100%;
+    text-align: left;
+    padding-top: 8px;
+  }
+}

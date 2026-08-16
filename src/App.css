@@ -1,0 +1,14 @@
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-color: var(--color-obsidian);
+  color: var(--color-off-white);
+  /* overflow-x: clip instead of hidden — preserves position:sticky on descendants */
+  overflow-x: clip;
+}
+
+.main-content {
+  flex: 1;
+  width: 100%;
+}

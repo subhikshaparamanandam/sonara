@@ -1,0 +1,125 @@
+:root {
+  /* Colors */
+  --color-obsidian: #080808;
+  --color-graphite: #15171A;
+  --color-charcoal: #24282E;
+  --color-titanium: #A7ABB0;
+  --color-off-white: #F1F0EC;
+  --color-electric-blue: #5AA9FF;
+
+  /* Typography */
+  --font-heading: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Transitions */
+  --transition-fast: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Spacing & Layout */
+  --container-max-width: 1320px;
+  --navbar-height: 80px;
+  --section-spacing: clamp(80px, 12vw, 160px);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-obsidian);
+  color: var(--color-off-white);
+  font-family: var(--font-body);
+}
+
+body {
+  min-height: 100vh;
+  /* overflow-x: clip prevents horizontal scroll without creating a scroll container.
+     This is critical — overflow-x:hidden would break position:sticky on descendants. */
+  overflow-x: clip;
+  background-color: var(--color-obsidian);
+  color: var(--color-off-white);
+  line-height: 1.5;
+  font-size: 1rem;
+}
+
+/* Custom Selection */
+::selection {
+  background-color: var(--color-electric-blue);
+  color: var(--color-obsidian);
+}
+
+/* Typography Defaults */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--color-off-white);
+}
+
+p {
+  color: var(--color-titanium);
+  font-weight: 400;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  cursor: pointer;
+  outline: none;
+  color: inherit;
+}
+
+/* Accessibility Focus States */
+:focus-visible {
+  outline: 2px solid var(--color-electric-blue);
+  outline-offset: 3px;
+}
+
+
+/* Utility Containers */
+.container {
+  width: 100%;
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding: 0 48px;
+  }
+}
+
+/* Text Gradient Utility */
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-off-white) 30%, var(--color-titanium) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+

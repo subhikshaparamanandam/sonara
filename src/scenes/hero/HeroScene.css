@@ -1,0 +1,248 @@
+.hero-scene-container {
+  position: relative;
+  width: 100%;
+  height: 560px;
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+/* When inside the sticky 3D stage, fill the sticky panel entirely */
+.scroll-stage-sticky .hero-scene-container {
+  height: 85vh !important;
+  max-height: 840px !important;
+  min-height: 520px !important;
+  max-width: none !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+@media (max-width: 991px) {
+  .hero-scene-container {
+    height: 460px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-scene-container {
+    height: 380px;
+  }
+}
+
+.hero-3d-canvas {
+  width: 100% !important;
+  height: 100% !important;
+  outline: none;
+  background: transparent;
+}
+
+/* Premium Loading Overlay */
+.hero-3d-loader {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 8, 8, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  opacity: 1;
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: auto;
+}
+
+.hero-3d-loader.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 32px;
+}
+
+.loader-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.loader-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-electric-blue, #5aa9ff);
+  box-shadow: 0 0 10px var(--color-electric-blue, #5aa9ff);
+  animation: pulse-dot 1.8s infinite ease-in-out;
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
+}
+
+.loader-title {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--color-off-white, #f5f5f7);
+  text-transform: uppercase;
+}
+
+.loader-subtitle {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--color-titanium, #86868b);
+  margin-bottom: 20px;
+}
+
+.loader-progress-bar-wrap {
+  width: 160px;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.loader-progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #5aa9ff, #80bfff);
+  box-shadow: 0 0 8px rgba(90, 169, 255, 0.6);
+  border-radius: 4px;
+  transition: width 0.2s ease-out;
+}
+
+.loader-percent {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: var(--color-electric-blue, #5aa9ff);
+}
+
+/* ============================================================
+   R3F 3D Exploded Callout Pins
+   ============================================================ */
+
+.r3f-3d-callout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  user-select: none;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.25s ease-out;
+  will-change: opacity, transform;
+}
+
+.r3f-callout-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--color-electric-blue, #5aa9ff);
+  box-shadow: 0 0 10px rgba(90, 169, 255, 0.9);
+  flex-shrink: 0;
+}
+
+.r3f-callout-card {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 6px 12px;
+  background: rgba(10, 12, 16, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 2px solid var(--color-electric-blue, #5aa9ff);
+  border-radius: 4px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8), 0 0 14px rgba(90, 169, 255, 0.15);
+  white-space: nowrap;
+}
+
+.r3f-callout-tag {
+  font-family: var(--font-heading);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-electric-blue, #5aa9ff);
+  text-transform: uppercase;
+}
+
+.r3f-callout-title {
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--color-off-white, #f1f0ec);
+  text-transform: uppercase;
+}
+
+.r3f-callout-desc {
+  font-size: 0.62rem;
+  color: var(--color-titanium, #a7abb0);
+}
+
+/* ============================================================
+   R3F 3D Spatial Audio Node Labels
+   ============================================================ */
+
+.spatial-3d-node-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  background: rgba(12, 14, 18, 0.9);
+  border: 1px solid rgba(90, 169, 255, 0.25);
+  border-radius: 20px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.8);
+}
+
+.spatial-node-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-electric-blue, #5aa9ff);
+  box-shadow: 0 0 8px var(--color-electric-blue, #5aa9ff);
+}
+
+.spatial-node-text {
+  font-family: var(--font-heading);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-off-white, #f1f0ec);
+  text-transform: uppercase;
+}
+
+@media (max-width: 767px) {
+  .r3f-3d-callout,
+  .spatial-3d-node-label {
+    display: none !important;
+  }
+}
+

@@ -1,0 +1,332 @@
+/**
+ * AcousticField.css
+ *
+ * Visual system for the Acoustic Sound Field, Scanning Beam,
+ * and InsideSound Engineering Specimen Callouts.
+ */
+
+/* ============================================================
+   Acoustic Sound Field (Background Layer)
+   ============================================================ */
+
+.acoustic-field-wrapper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--field-opacity, 0.4);
+  transform: scale(var(--field-scale, 1)) rotate(var(--field-rotation, 0deg));
+  transform-origin: center center;
+  transition: opacity 0.1s linear, transform 0.1s linear;
+  will-change: transform, opacity;
+}
+
+.acoustic-field-svg {
+  width: 100%;
+  height: 100%;
+  max-width: 760px;
+  max-height: 760px;
+  overflow: visible;
+}
+
+.field-svg-text {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  fill: rgba(255, 255, 255, 0.25);
+  text-transform: uppercase;
+}
+
+.field-svg-text.text-accent {
+  fill: var(--color-electric-blue, #5aa9ff);
+  filter: drop-shadow(0 0 6px rgba(90, 169, 255, 0.6));
+}
+
+.field-svg-mono {
+  font-family: 'Space Grotesk', monospace, sans-serif;
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  fill: rgba(134, 134, 139, 0.4);
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   Acoustic Scanning Beam (Foreground Layer)
+   ============================================================ */
+
+.acoustic-scan-container {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+  opacity: var(--scan-opacity, 0);
+  transition: opacity 0.15s ease-out;
+  will-change: opacity;
+}
+
+.acoustic-scan-beam {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--scan-y, 20%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(-50%);
+  will-change: top;
+}
+
+.scan-line-laser {
+  position: absolute;
+  left: 5%;
+  right: 5%;
+  height: 1.5px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(90, 169, 255, 0.1) 15%,
+    rgba(90, 169, 255, 0.95) 50%,
+    rgba(90, 169, 255, 0.1) 85%,
+    transparent 100%
+  );
+  box-shadow: 0 0 10px rgba(90, 169, 255, 0.8), 0 0 20px rgba(90, 169, 255, 0.4);
+}
+
+.scan-line-glow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  height: 36px;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(90, 169, 255, 0.15) 0%,
+    rgba(90, 169, 255, 0.03) 60%,
+    transparent 100%
+  );
+  filter: blur(8px);
+}
+
+.scan-line-readout {
+  position: absolute;
+  right: 8%;
+  top: -18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background: rgba(8, 8, 8, 0.85);
+  border: 1px solid rgba(90, 169, 255, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+}
+
+.readout-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: var(--color-electric-blue, #5aa9ff);
+  box-shadow: 0 0 6px var(--color-electric-blue, #5aa9ff);
+  animation: pulse-dot 1.2s infinite ease-in-out;
+}
+
+.readout-text {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--color-electric-blue, #5aa9ff);
+  text-transform: uppercase;
+}
+
+/* ============================================================
+   InsideSound Specimen Callouts (Foreground Layer)
+   ============================================================ */
+
+.inside-sound-callouts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 5;
+  opacity: var(--callouts-opacity, 0);
+  transform: translateX(var(--callouts-offset, 0px));
+  transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+  will-change: opacity, transform;
+}
+
+.specimen-callout {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.callout-reticle {
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.reticle-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--color-electric-blue, #5aa9ff);
+  box-shadow: 0 0 8px rgba(90, 169, 255, 0.9);
+  flex-shrink: 0;
+}
+
+.reticle-leader {
+  width: 32px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(90, 169, 255, 0.7), rgba(255, 255, 255, 0.1));
+}
+
+.callout-data {
+  display: flex;
+  flex-direction: column;
+  background: rgba(12, 14, 18, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 2px solid var(--color-electric-blue, #5aa9ff);
+  padding: 8px 16px;
+  border-radius: 4px;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.85), 0 0 12px rgba(90, 169, 255, 0.1);
+}
+
+.callout-index {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--color-electric-blue, #5aa9ff);
+  margin-bottom: 3px;
+}
+
+.callout-label {
+  font-family: var(--font-heading, 'Outfit', sans-serif);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+}
+
+.callout-spec {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.7rem;
+  color: #a1a1aa;
+  letter-spacing: 0.01em;
+  margin-top: 3px;
+}
+
+/* Callout Anchor Positions on Desktop */
+.callout-canopy {
+  top: 18%;
+  left: 6%;
+}
+
+.callout-transducer {
+  top: 50%;
+  left: 2%;
+}
+
+.callout-chassis {
+  bottom: 20%;
+  left: 8%;
+}
+
+.callout-calibration {
+  bottom: 16%;
+  right: 6%;
+  flex-direction: row-reverse;
+}
+
+.callout-calibration .callout-data {
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  border-right: 2px solid var(--color-electric-blue, #5aa9ff);
+}
+
+.callout-calibration .reticle-leader {
+  background: linear-gradient(270deg, rgba(90, 169, 255, 0.7), rgba(255, 255, 255, 0.1));
+}
+
+/* ============================================================
+   Responsive Adjustments
+   ============================================================ */
+
+@media (max-width: 1199px) {
+  .acoustic-field-svg {
+    max-width: 620px;
+    max-height: 620px;
+  }
+
+  .callout-canopy {
+    top: 14%;
+    left: 2%;
+  }
+
+  .callout-transducer {
+    top: 48%;
+    left: 0%;
+  }
+
+  .callout-chassis {
+    bottom: 15%;
+    left: 2%;
+  }
+
+  .callout-calibration {
+    bottom: 12%;
+    right: 2%;
+  }
+}
+
+@media (max-width: 991px) {
+  .acoustic-field-svg {
+    max-width: 500px;
+    max-height: 500px;
+  }
+
+  .callout-data {
+    padding: 4px 10px;
+  }
+
+  .callout-label {
+    font-size: 0.68rem;
+  }
+
+  .callout-spec {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .acoustic-field-wrapper {
+    max-height: 250px;
+  }
+
+  .acoustic-field-svg {
+    max-width: 280px;
+    max-height: 250px;
+  }
+
+  .field-svg-mono {
+    display: none;
+  }
+
+  .inside-sound-callouts {
+    display: none; /* Mobile displays spec cards in content column */
+  }
+
+  .scan-line-readout {
+    display: none;
+  }
+}
